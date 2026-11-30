@@ -1,0 +1,142 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Random</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Scanner</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Main </span><span class="s2">{</span>
+
+    <span class="s0">static final int </span><span class="s1">TAMANHO </span><span class="s2">= </span><span class="s3">4</span><span class="s2">;</span>
+    <span class="s0">static final int </span><span class="s1">MAX_TENTATIVAS </span><span class="s2">= </span><span class="s3">10</span><span class="s2">;</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">Scanner sc </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scanner</span><span class="s2">(</span><span class="s1">System</span><span class="s2">.</span><span class="s1">in</span><span class="s2">);</span>
+        <span class="s1">Random gerador </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Random</span><span class="s2">();</span>
+        <span class="s0">int</span><span class="s2">[] </span><span class="s1">senha </span><span class="s2">= </span><span class="s0">new int</span><span class="s2">[</span><span class="s1">TAMANHO</span><span class="s2">];</span>
+        <span class="s0">int</span><span class="s2">[] </span><span class="s1">tentativa </span><span class="s2">= </span><span class="s0">new int</span><span class="s2">[</span><span class="s1">TAMANHO</span><span class="s2">];</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">senha</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] = </span><span class="s1">gerador</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">(</span><span class="s3">6</span><span class="s2">) + </span><span class="s3">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;------- JOGO DA SENHA --------&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Descubra a senha de 4 digitos (valores de 1 a 6)&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">();</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;/* REGRAS */&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;- Digite um numero por vez&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;- Voce tem 10 TENTATIVAS&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;- A senha so possui numeros de 1 a 6 &quot;</span><span class="s2">);</span>
+
+
+        <span class="s0">boolean </span><span class="s1">venceu </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">int </span><span class="s1">numeroTentativas </span><span class="s2">= </span><span class="s3">1</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">numeroTentativas </span><span class="s2">&lt;= </span><span class="s1">MAX_TENTATIVAS </span><span class="s2">&amp;&amp; !</span><span class="s1">venceu</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">();</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Tentativa &quot; </span><span class="s2">+ </span><span class="s1">numeroTentativas </span><span class="s2">+ </span><span class="s4">&quot;: &quot;</span><span class="s2">);</span>
+            <span class="s1">lerTentativa</span><span class="s2">(</span><span class="s1">sc</span><span class="s2">, </span><span class="s1">tentativa</span><span class="s2">);</span>
+
+            <span class="s0">int </span><span class="s1">corretos </span><span class="s2">= </span><span class="s1">contarCorretos</span><span class="s2">(</span><span class="s1">senha</span><span class="s2">, </span><span class="s1">tentativa</span><span class="s2">);</span>
+            <span class="s0">int </span><span class="s1">deslocados </span><span class="s2">= </span><span class="s1">contarDeslocados</span><span class="s2">(</span><span class="s1">senha</span><span class="s2">, </span><span class="s1">tentativa</span><span class="s2">);</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Senha digitada: &quot;</span><span class="s2">);</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s1">tentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] + </span><span class="s4">&quot; &quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">();</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Digitos corretos: &quot; </span><span class="s2">+ </span><span class="s1">corretos</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Digitos deslocados: &quot; </span><span class="s2">+ </span><span class="s1">deslocados</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">corretos </span><span class="s2">== </span><span class="s1">TAMANHO</span><span class="s2">) {</span>
+                <span class="s1">venceu </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">numeroTentativas</span><span class="s2">++;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">venceu</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Parabens! Voce descobriu a senha em &quot; </span><span class="s2">+ </span><span class="s1">numeroTentativas </span><span class="s2">+ </span><span class="s4">&quot; tentativa(s). Voce venceu!&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Suas tentativas acabaram. O computador venceu!&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s4">&quot;Senha correta: &quot;</span><span class="s2">);</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s1">senha</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] + </span><span class="s4">&quot; &quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">();</span>
+
+        <span class="s1">sc</span><span class="s2">.</span><span class="s1">close</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">static void </span><span class="s1">lerTentativa</span><span class="s2">(</span><span class="s1">Scanner entrada</span><span class="s2">, </span><span class="s0">int</span><span class="s2">[] </span><span class="s1">tentativa</span><span class="s2">) {</span>
+        <span class="s0">int </span><span class="s1">numerosLidos </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">numerosLidos </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">entrada</span><span class="s2">.</span><span class="s1">hasNextInt</span><span class="s2">()) {</span>
+                <span class="s0">int </span><span class="s1">valor </span><span class="s2">= </span><span class="s1">entrada</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">();</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">valor </span><span class="s2">&gt;= </span><span class="s3">1 </span><span class="s2">&amp;&amp; </span><span class="s1">valor </span><span class="s2">&lt;= </span><span class="s3">6</span><span class="s2">) {</span>
+                    <span class="s1">tentativa</span><span class="s2">[</span><span class="s1">numerosLidos</span><span class="s2">] = </span><span class="s1">valor</span><span class="s2">;</span>
+                    <span class="s1">numerosLidos</span><span class="s2">++;</span>
+                <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                    <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Valor invalido: &quot; </span><span class="s2">+ </span><span class="s1">valor </span><span class="s2">+ </span><span class="s4">&quot;. Digite apenas numeros de 1 a 6.&quot;</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Entrada invalida: &quot; </span><span class="s2">+ </span><span class="s1">entrada</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() + </span><span class="s4">&quot;. Digite apenas numeros de 1 a 6.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">static int </span><span class="s1">contarCorretos</span><span class="s2">(</span><span class="s0">int</span><span class="s2">[] </span><span class="s1">senha</span><span class="s2">, </span><span class="s0">int</span><span class="s2">[] </span><span class="s1">tentativa</span><span class="s2">) {</span>
+        <span class="s0">int </span><span class="s1">corretos </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">senha</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] == </span><span class="s1">tentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]) {</span>
+                <span class="s1">corretos</span><span class="s2">++;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">corretos</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">static int </span><span class="s1">contarDeslocados</span><span class="s2">(</span><span class="s0">int</span><span class="s2">[] </span><span class="s1">senha</span><span class="s2">, </span><span class="s0">int</span><span class="s2">[] </span><span class="s1">tentativa</span><span class="s2">) {</span>
+        <span class="s0">boolean</span><span class="s2">[] </span><span class="s1">usadoSenha </span><span class="s2">= </span><span class="s0">new boolean</span><span class="s2">[</span><span class="s1">TAMANHO</span><span class="s2">];</span>
+        <span class="s0">boolean</span><span class="s2">[] </span><span class="s1">usadoTentativa </span><span class="s2">= </span><span class="s0">new boolean</span><span class="s2">[</span><span class="s1">TAMANHO</span><span class="s2">];</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">senha</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] == </span><span class="s1">tentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]) {</span>
+                <span class="s1">usadoSenha</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] = </span><span class="s0">true</span><span class="s2">;</span>
+                <span class="s1">usadoTentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] = </span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s0">int </span><span class="s1">deslocados </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">usadoTentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">]) {</span>
+                <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">j </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; </span><span class="s1">j </span><span class="s2">&lt; </span><span class="s1">TAMANHO</span><span class="s2">; </span><span class="s1">j</span><span class="s2">++) {</span>
+                    <span class="s0">if </span><span class="s2">(!</span><span class="s1">usadoSenha</span><span class="s2">[</span><span class="s1">j</span><span class="s2">] &amp;&amp; </span><span class="s1">tentativa</span><span class="s2">[</span><span class="s1">i</span><span class="s2">] == </span><span class="s1">senha</span><span class="s2">[</span><span class="s1">j</span><span class="s2">]) {</span>
+                        <span class="s1">usadoSenha</span><span class="s2">[</span><span class="s1">j</span><span class="s2">] = </span><span class="s0">true</span><span class="s2">;</span>
+                        <span class="s1">deslocados</span><span class="s2">++;</span>
+                        <span class="s0">break</span><span class="s2">;</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">deslocados</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
