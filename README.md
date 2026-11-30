@@ -70,6 +70,6 @@ Para contar os deslocados, o programa primeiro marca como "usados" os dígitos q
 - Iago Alcântara
 - José Gabriel 
 
----
+----
 
 Professora: Christianne Orrico Dalforno
