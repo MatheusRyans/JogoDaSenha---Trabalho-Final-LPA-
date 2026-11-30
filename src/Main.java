@@ -8,22 +8,10 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Random gerador = new Random();
-        int[] senha = new int[TAMANHO];
+        int[] senha = preencherSenha();
         int[] tentativa = new int[TAMANHO];
 
-        for (int i = 0; i < TAMANHO; i++) {
-            senha[i] = gerador.nextInt(6) + 1;
-        }
-
-        System.out.println("------- JOGO DA SENHA --------");
-        System.out.println("Descubra a senha de 4 digitos (valores de 1 a 6)");
-        System.out.println();
-        System.out.println("/* REGRAS */");
-        System.out.println("- Digite um numero por vez");
-        System.out.println("- Voce tem 10 TENTATIVAS");
-        System.out.println("- A senha so possui numeros de 1 a 6 ");
-
+        exibirRegras();
 
         boolean venceu = false;
         int numeroTentativas = 1;
@@ -64,6 +52,27 @@ public class Main {
         System.out.println();
 
         sc.close();
+    }
+
+    static void exibirRegras(){
+
+        System.out.println("------- JOGO DA SENHA --------");
+        System.out.println("Descubra a senha de 4 digitos (valores de 1 a 6)");
+        System.out.println();
+        System.out.println("/* REGRAS */");
+        System.out.println("- Digite um numero por vez ou digite os 4 de uma vez com espacamento entre eles");
+        System.out.println("- Voce tem 10 TENTATIVAS");
+        System.out.println("- A senha so possui numeros de 1 a 6 ");
+    }
+
+    static int[] preencherSenha(){
+        Random gerador = new Random();
+        int[] senha = new int[TAMANHO];
+        for (int i = 0; i < TAMANHO; i++) {
+            senha[i] = gerador.nextInt(6) + 1;
+        }
+
+        return senha;
     }
 
     static void lerTentativa(Scanner entrada, int[] tentativa) {
